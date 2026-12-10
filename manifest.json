@@ -1,7 +1,7 @@
 {
   "id": "relist",
   "name": "ReList",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "minAppVersion": "1.0.0",
   "description": "Grab the six dots to drag task list items anywhere in the note, on desktop and mobile.",
   "author": "ofekp",
