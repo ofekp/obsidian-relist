@@ -15,8 +15,13 @@ body .markdown-source-view.mod-cm6:not(.is-live-preview) {
   --relist-handle-gap: 14px;
 }
 
+/* Phones leave only 24px left of the text (Obsidian's --file-margins-x), so
+   the handle must end within it: 3px + 20px. The fold arrow is hidden on
+   mobile unless the item is collapsed, and even then the dots, drawn in the
+   middle of the handle, stay clear of it. */
 body.is-mobile {
-  --relist-handle-width: 24px;  /* a bigger target for a finger */
+  --relist-handle-width: 20px;  /* a bigger target for a finger */
+  --relist-handle-gap: 3px;
   --relist-icon-size: 16px;
 }
 
@@ -42,6 +47,8 @@ body.is-mobile {
   justify-content: center;
   color: var(--text-faint);
   cursor: grab;
+  /* Above Obsidian's fold arrow (z-index 1) where their areas overlap. */
+  z-index: 2;
   opacity: 0;
   transition: opacity 120ms ease-in-out;
   /* Touch: no scrolling, text selection or long-press menu from the handle. */

@@ -58,7 +58,8 @@ body {
   --relist-handle-offset-y: 2px; /* moves the dots down */
 }
 body.is-mobile {
-  --relist-handle-width: 24px;
+  --relist-handle-width: 20px;
+  --relist-handle-gap: 3px;
   --relist-icon-size: 16px;
 }
 ```
