@@ -5,7 +5,6 @@
   "minAppVersion": "1.0.0",
   "description": "Grab the six dots to drag task list items anywhere in the note, on desktop and mobile.",
   "author": "ofekp",
-  "authorUrl": "https://github.com/ofekp",
   "fundingUrl": "https://www.paypal.com/donate/?hosted_button_id=NFFEPLZ8PU7RA",
   "isDesktopOnly": false
 }

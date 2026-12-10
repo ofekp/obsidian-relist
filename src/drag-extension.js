@@ -141,9 +141,9 @@ class DragSession {
     this.left = marker ? marker.left : content.left;
     this.right = content.right;
 
+    this.overlay = this.body.createDiv({ cls: 'relist-drag-overlay' });
     this.indicator = this.body.createDiv({ cls: 'relist-indicator' });
     this.indicator.hide();
-    this.body.addClass('relist-dragging');
     view.dispatch({
       effects: setDragSource.of({ from: this.startDoc.line(start + 1).from, to: this.startDoc.line(end + 1).from }),
     });
@@ -239,7 +239,7 @@ class DragSession {
     this.win.removeEventListener('pointercancel', this.onCancel);
     this.win.removeEventListener('keydown', this.onKey, true);
     this.indicator.remove();
-    this.body.removeClass('relist-dragging');
+    this.overlay.remove();
   }
 }
 

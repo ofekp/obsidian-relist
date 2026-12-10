@@ -21,13 +21,12 @@ body.is-mobile {
 }
 
 /* A zero-width point at the list marker; the handle hangs to its left, so the
-   text does not move. text-indent: 0 undoes the list line's hanging indent. */
+   text does not move. */
 .relist-anchor {
   position: relative;
   display: inline-block;
   width: 0;
   height: 1em;
-  text-indent: 0;
   vertical-align: baseline;
 }
 
@@ -86,9 +85,14 @@ body.is-mobile .relist-handle {
   z-index: var(--layer-popover);
 }
 
-body.relist-dragging,
-body.relist-dragging * {
-  cursor: grabbing !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
+/* Covers the window while dragging: the grabbing cursor everywhere, and no
+   hover effects or text selection under the pointer. The drop line is added
+   after it, so it shows on top. */
+.relist-drag-overlay {
+  position: fixed;
+  inset: 0;
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: var(--layer-popover);
 }
