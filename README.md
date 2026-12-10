@@ -83,4 +83,10 @@ Found a bug, or a case where dragging does the wrong thing? [Open an issue](http
 
 ## License
 
-[MIT](LICENSE)
+ReList is free for personal and non-commercial use, under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+- **You may:** use it for yourself, for study or hobbies, or at a non-profit organization such as a charity, school or government body. You may also change it and share it for those purposes.
+- **You may not:** use it commercially, for example for work at a for-profit company, or sell it or include it in something that is sold.
+- **When you share it or something based on it:** include the license and this notice:
+
+> Required Notice: Copyright (c) 2026 Ofek Pearl (https://github.com/ofekp/obsidian-relist)

@@ -5,12 +5,12 @@
   "private": true,
   "main": "main.js",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --format=cjs --platform=browser --target=es2018 --external:obsidian --external:@codemirror/state --external:@codemirror/view --outfile=main.js",
+    "build": "esbuild src/main.js \"--banner:js=/* ReList. Required Notice: Copyright (c) 2026 Ofek Pearl (https://github.com/ofekp/obsidian-relist). License: PolyForm Noncommercial 1.0.0, see LICENSE. */\" --bundle --format=cjs --platform=browser --target=es2018 --external:obsidian --external:@codemirror/state --external:@codemirror/view --outfile=main.js",
     "test": "jest --verbose",
     "version": "node version-bump.mjs && git add manifest.json versions.json"
   },
   "author": "ofekp",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "devDependencies": {
     "esbuild": "^0.25.6",
     "jest": "^30.3.0"
