@@ -16,6 +16,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # For the signed build provenance of release files (actions/attest)
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/checkout@v4
 
@@ -37,6 +43,18 @@ jobs:
             exit 1
           fi
           node -e "if (!require('./versions.json')[process.argv[1]]) { console.error('versions.json has no entry for ' + process.argv[1]); process.exit(1) }" "$version"
+
+      # Signs a record that these exact files were built from this commit by
+      # this workflow, so anyone can check a release file with
+      # `gh attestation verify main.js --repo ofekp/obsidian-relist`.
+      - name: Attest the build provenance of the release files
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
 
       - name: Collect the plugin files
         run: |
