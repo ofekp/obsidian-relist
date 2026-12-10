@@ -10,11 +10,14 @@
 
 const { setIcon } = require('obsidian');
 const { ViewPlugin, Decoration, WidgetType, EditorView } = require('@codemirror/view');
-const { StateField, StateEffect, RangeSetBuilder } = require('@codemirror/state');
-const { taskMarkerOffset, findItemEnd, isNoopDrop, computeMove } = require('./list-lines');
+const { StateField, StateEffect, RangeSetBuilder, Facet } = require('@codemirror/state');
+const { handleOffset, findItemEnd, isNoopDrop, computeMove } = require('./list-lines');
 
 const AUTOSCROLL_ZONE = 48; // px from the editor's top or bottom edge
 const AUTOSCROLL_MAX = 18; // px per frame at the very edge
+
+// The "Every list item" setting: false gives handles to tasks only.
+const everyListItemFacet = Facet.define({ combine: (values) => values.some(Boolean) });
 
 // ── The lines being dragged, dimmed ─────────────────────────────────────────
 
@@ -70,6 +73,7 @@ const HANDLE = Decoration.widget({ widget: new HandleWidget(), side: -1 });
 function buildHandles(view) {
   const builder = new RangeSetBuilder();
   const doc = view.state.doc;
+  const everyListItem = view.state.facet(everyListItemFacet);
   let lastLine = 0;
   for (const { from, to } of view.visibleRanges) {
     let pos = from;
@@ -77,7 +81,7 @@ function buildHandles(view) {
       const line = doc.lineAt(pos);
       if (line.number > lastLine) {
         lastLine = line.number;
-        const offset = taskMarkerOffset(line.text);
+        const offset = handleOffset(line.text, everyListItem);
         if (offset >= 0) builder.add(line.from + offset, line.from + offset, HANDLE);
       }
       pos = line.to + 1;
@@ -90,7 +94,8 @@ const handlesPlugin = ViewPlugin.fromClass(
   class {
     constructor(view) { this.view = view; this.decorations = buildHandles(view); }
     update(u) {
-      if (u.docChanged || u.viewportChanged) this.decorations = buildHandles(u.view);
+      const settingChanged = u.startState.facet(everyListItemFacet) !== u.state.facet(everyListItemFacet);
+      if (u.docChanged || u.viewportChanged || settingChanged) this.decorations = buildHandles(u.view);
     }
     destroy() {
       if (activeSession && activeSession.view === this.view) activeSession.cancel();
@@ -113,7 +118,7 @@ function startDrag(view, handle, e) {
   const line = doc.lineAt(view.posAtDOM(handle));
   const start = line.number - 1;
   const end = findItemEnd((i) => doc.line(i + 1).text, doc.lines, start, view.state.tabSize);
-  const markerPos = line.from + Math.max(taskMarkerOffset(line.text), 0);
+  const markerPos = line.from + Math.max(handleOffset(line.text, view.state.facet(everyListItemFacet)), 0);
   activeSession = new DragSession(view, start, end, markerPos, e);
 }
 
@@ -238,9 +243,12 @@ class DragSession {
   }
 }
 
-/** The editor extension: handles on task lines, and dragging them. */
-function reListExtension() {
-  return [dragSourceField, handlesPlugin];
+/**
+ * The editor extension: handles on task lines (or on every list item when
+ * everyListItem is true), and dragging them.
+ */
+function reListExtension(everyListItem) {
+  return [everyListItemFacet.of(everyListItem), dragSourceField, handlesPlugin];
 }
 
 /** Cancels a drag in progress, e.g. when the plugin unloads. */

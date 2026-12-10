@@ -27,20 +27,13 @@ ReList works in Live Preview and Source mode. It doesn't work in Reading view.
 
 ### Which lines get the six dots
 
-Task lines: after any indentation, `-`, `*`, `+`, `1.` or `1)`, then a checkbox such as `[ ]`, `[x]` or `[/]`.
+Tasks written as `- [ ]`, `- [x]` or `- [/]`, at any indentation.
+
+To drag other list items too, turn on **Every list item** in Settings → ReList. Then every bulleted (`-`, `*`, `+`) and numbered (`1.`, `1)`) list item gets the six dots, with or without a checkbox.
 
 ## Install
 
-**From Obsidian:** Settings → Community plugins → Browse, search for **ReList**, then Install and Enable.
-
-**Before it's in the community list**, install it with [BRAT](https://github.com/TfTHacker/obsidian42-brat):
-
-1. Install and enable **BRAT** from the community plugins.
-2. Settings → BRAT → **Add beta plugin**.
-3. Enter `ofekp/obsidian-relist` and choose **Add plugin**.
-4. Enable **ReList** in Settings → Community plugins.
-
-**By hand:** download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/ofekp/obsidian-relist/releases/latest). Put them in `<vault>/.obsidian/plugins/relist/`, then enable **ReList** in Settings → Community plugins.
+In Obsidian, open Settings → Community plugins → Browse, search for **ReList**, then choose Install and Enable.
 
 ## Adjust the look
 

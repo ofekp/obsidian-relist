@@ -4,13 +4,26 @@
 // and the edit that moves it. No Obsidian or CodeMirror here, so it is tested
 // on its own (tests/list-lines.test.js).
 
-// A task line: indentation, a list marker (-, *, + or 1. / 1)), spaces, then
-// a checkbox such as [ ], [x] or [/], followed by a space or the line's end.
-const TASK_RE = /^([ \t]*)(?:[-*+]|\d+[.)])[ \t]+\[.\](?:[ \t]|$)/;
+// Lines that get a handle by default: a dash task that is open, done or in
+// progress, i.e. "- [ ]", "- [x]" (or "[X]") or "- [/]", after any indentation.
+const TASK_RE = /^([ \t]*)-[ \t]+\[[ xX/]\](?:[ \t]|$)/;
 
-/** Offset of the list marker in a task line, or -1 when it is not a task line. */
-function taskMarkerOffset(text) {
-  const m = TASK_RE.exec(text);
+// With the "Every list item" setting: any bullet (-, * or +) or numbered item
+// (1. or 1)), with or without a checkbox. The marker needs a space after it.
+const LIST_RE = /^([ \t]*)(?:[-*+]|\d+[.)])[ \t]/;
+
+// A horizontal rule such as "- - -" or "* * *" looks like a list item to
+// LIST_RE but is not one.
+const RULE_RE = /^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
+
+/**
+ * Offset of the list marker where the handle goes, or -1 when the line gets
+ * no handle. everyListItem: false means tasks only (TASK_RE), true means
+ * every list item (LIST_RE).
+ */
+function handleOffset(text, everyListItem) {
+  if (everyListItem && RULE_RE.test(text)) return -1;
+  const m = (everyListItem ? LIST_RE : TASK_RE).exec(text);
   return m ? m[1].length : -1;
 }
 
@@ -78,4 +91,4 @@ function computeMove(doc, start, end, target) {
   return [del, ins];
 }
 
-module.exports = { TASK_RE, taskMarkerOffset, indentWidth, findItemEnd, isNoopDrop, computeMove };
+module.exports = { TASK_RE, LIST_RE, handleOffset, indentWidth, findItemEnd, isNoopDrop, computeMove };

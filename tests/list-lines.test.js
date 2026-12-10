@@ -1,4 +1,4 @@
-const { taskMarkerOffset, indentWidth, findItemEnd, isNoopDrop, computeMove } = require('../src/list-lines');
+const { handleOffset, indentWidth, findItemEnd, isNoopDrop, computeMove } = require('../src/list-lines');
 
 // A document made from a string, shaped like the `doc` computeMove expects.
 function makeDoc(str) {
@@ -29,28 +29,64 @@ function move(str, start, end, target) {
   return changes ? apply(str, changes) : str;
 }
 
-describe('taskMarkerOffset', () => {
+describe('handleOffset, tasks only (the default)', () => {
   test.each([
-    ['- [ ] a', 0],
+    ['- [ ] open', 0],
     ['- [x] done', 0],
+    ['- [X] done', 0],
+    ['- [/] in progress', 0],
+    ['- [ ]', 0],
     ['\t- [ ] tab', 1],
-    ['    * [/] spaces', 4],
-    ['+ [ ]', 0],
-    ['1. [ ] numbered', 0],
-    ['12) [?] numbered', 0],
-  ])('%j is a task line', (text, offset) => {
-    expect(taskMarkerOffset(text)).toBe(offset);
+    ['    - [x] spaces', 4],
+  ])('%j gets a handle', (text, offset) => {
+    expect(handleOffset(text, false)).toBe(offset);
   });
 
   test.each([
+    ['- [?] other status'],
+    ['- [-] cancelled'],
+    ['* [ ] star task'],
+    ['+ [ ] plus task'],
+    ['1. [ ] numbered task'],
     ['- plain bullet'],
+    ['1. numbered'],
     ['[ ] no marker'],
     ['-[ ] no space'],
     ['- [ ]x no space after'],
     ['- [] empty box'],
     ['text - [ ] later'],
-  ])('%j is not a task line', (text) => {
-    expect(taskMarkerOffset(text)).toBe(-1);
+  ])('%j gets none', (text) => {
+    expect(handleOffset(text, false)).toBe(-1);
+  });
+});
+
+describe('handleOffset, every list item', () => {
+  test.each([
+    ['- [ ] task', 0],
+    ['- [?] other status', 0],
+    ['* [ ] star task', 0],
+    ['- plain bullet', 0],
+    ['* star', 0],
+    ['+ plus', 0],
+    ['1. numbered', 0],
+    ['12) numbered', 0],
+    ['\t\t- nested', 2],
+    ['- ', 0],
+  ])('%j gets a handle', (text, offset) => {
+    expect(handleOffset(text, true)).toBe(offset);
+  });
+
+  test.each([
+    ['-'],
+    ['-no space'],
+    ['1.no space'],
+    ['---'],
+    ['- - -'],
+    ['* * *'],
+    ['paragraph'],
+    ['# heading'],
+  ])('%j gets none', (text) => {
+    expect(handleOffset(text, true)).toBe(-1);
   });
 });
 
