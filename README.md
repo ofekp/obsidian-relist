@@ -2,6 +2,8 @@
 
 Grab the six dots to drag a task list item (`- [ ]`) anywhere in the note. It works the same on desktop and on mobile.
 
+![Dragging tasks in a list by their six dots](docs/demo.gif)
+
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal)](https://www.paypal.com/donate/?hosted_button_id=NFFEPLZ8PU7RA)
 [![GitHub stars](https://img.shields.io/github/stars/ofekp/obsidian-relist?style=social)](https://github.com/ofekp/obsidian-relist/stargazers)
 
