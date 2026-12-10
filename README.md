@@ -1,6 +1,15 @@
 # ReList
 
-Grab the six dots to drag a task list item (`- [ ]`) anywhere in the note. It works the same on desktop and on mobile.
+**🖥️ Desktop and 📱 mobile: grab the six dots to drag a task anywhere in your Obsidian note.**
+
+[![Obsidian plugin](https://img.shields.io/badge/Obsidian_plugin-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
+![Windows](https://img.shields.io/badge/Windows-0078D4?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoMTF2MTFIMHpNMTMgMGgxMXYxMUgxM3pNMCAxM2gxMXYxMUgwek0xMyAxM2gxMXYxMUgxM3oiLz48L3N2Zz4=)
+![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
+![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white)
+
+One plugin, the same on every device. Works with tasks such as `- [ ]`, `* [x]` and `1. [/]`, and with any list item if you turn that on.
 
 ![Dragging tasks in a list by their six dots](docs/demo.gif)
 
