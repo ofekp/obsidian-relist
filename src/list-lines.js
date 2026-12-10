@@ -4,9 +4,10 @@
 // and the edit that moves it. No Obsidian or CodeMirror here, so it is tested
 // on its own (tests/list-lines.test.js).
 
-// Lines that get a handle by default: a dash task that is open, done or in
-// progress, i.e. "- [ ]", "- [x]" (or "[X]") or "- [/]", after any indentation.
-const TASK_RE = /^([ \t]*)-[ \t]+\[[ xX/]\](?:[ \t]|$)/;
+// Lines that get a handle by default: a task that is open, done or in
+// progress ("[ ]", "[x]" or "[X]", "[/]"), after any indentation and a bullet
+// (-, * or +) or number (1. or 1)), e.g. "- [ ]", "* [x]" or "1. [/]".
+const TASK_RE = /^([ \t]*)(?:[-*+]|\d+[.)])[ \t]+\[[ xX/]\](?:[ \t]|$)/;
 
 // With the "Every list item" setting: any bullet (-, * or +) or numbered item
 // (1. or 1)), with or without a checkbox. The marker needs a space after it.

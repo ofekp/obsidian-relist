@@ -27,9 +27,9 @@ ReList works in Live Preview and Source mode. It doesn't work in Reading view.
 
 ### Which lines get the six dots
 
-Tasks written as `- [ ]`, `- [x]` or `- [/]`, at any indentation.
+Tasks that are open, done or in progress: `[ ]`, `[x]` or `[/]`, after a bullet (`-`, `*`, `+`) or a number (`1.`, `1)`), at any indentation. For example `- [ ]`, `* [x]` or `1. [/]`.
 
-To drag other list items too, turn on **Every list item** in Settings → ReList. Then every bulleted (`-`, `*`, `+`) and numbered (`1.`, `1)`) list item gets the six dots, with or without a checkbox.
+To drag other list items too, turn on **Every list item** in Settings → ReList. Then every bulleted and numbered list item gets the six dots, with or without a checkbox, whatever is in the box.
 
 ## Install
 

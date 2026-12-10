@@ -38,6 +38,11 @@ describe('handleOffset, tasks only (the default)', () => {
     ['- [ ]', 0],
     ['\t- [ ] tab', 1],
     ['    - [x] spaces', 4],
+    ['* [ ] star task', 0],
+    ['+ [x] plus task', 0],
+    ['1. [ ] numbered task', 0],
+    ['12) [/] numbered task', 0],
+    ['\t* [ ] nested star task', 1],
   ])('%j gets a handle', (text, offset) => {
     expect(handleOffset(text, false)).toBe(offset);
   });
@@ -45,10 +50,9 @@ describe('handleOffset, tasks only (the default)', () => {
   test.each([
     ['- [?] other status'],
     ['- [-] cancelled'],
-    ['* [ ] star task'],
-    ['+ [ ] plus task'],
-    ['1. [ ] numbered task'],
+    ['* [?] other status'],
     ['- plain bullet'],
+    ['* star'],
     ['1. numbered'],
     ['[ ] no marker'],
     ['-[ ] no space'],

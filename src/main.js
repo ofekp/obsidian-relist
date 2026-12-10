@@ -7,8 +7,10 @@
 const { Plugin, PluginSettingTab, Setting } = require('obsidian');
 const { reListExtension, cancelActiveDrag } = require('./drag-extension');
 
+const DONATE_URL = 'https://www.paypal.com/donate/?hosted_button_id=NFFEPLZ8PU7RA';
+
 const DEFAULT_SETTINGS = {
-  // false: only "- [ ]", "- [x]" and "- [/]" get the six dots.
+  // false: only tasks ([ ], [x], [/]) get the six dots.
   everyListItem: false,
 };
 
@@ -50,10 +52,17 @@ class ReListSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName('Every list item')
       .setDesc('Show the six dots on every bulleted and numbered list item, with or without a checkbox. '
-        + 'When off, only tasks written as - [ ], - [x] or - [/] get them.')
+        + 'When off, only open, done and in-progress tasks get them: [ ], [x] and [/].')
       .addToggle((toggle) => toggle
         .setValue(this.plugin.settings.everyListItem)
         .onChange((value) => this.plugin.setEveryListItem(value)));
+
+    new Setting(containerEl)
+      .setName('Support ReList')
+      .setDesc('ReList is free. If it helps you, you can buy me a coffee. Any amount is appreciated.')
+      .addButton((button) => button
+        .setButtonText('Donate')
+        .onClick(() => window.open(DONATE_URL)));
   }
 }
 
