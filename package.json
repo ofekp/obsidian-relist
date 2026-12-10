@@ -1,6 +1,6 @@
 {
   "name": "relist",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Grab the six dots to drag task list items, on desktop and mobile",
   "private": true,
   "main": "main.js",
