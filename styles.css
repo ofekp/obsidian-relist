@@ -2,13 +2,17 @@
 body {
   --relist-handle-width: 16px;  /* also the area that takes the pointer */
   /* Space between the handle and the list marker. Obsidian's fold arrow sits
-     there: 10px wide in Live Preview, 15px in Source mode (5px padding). */
-  --relist-handle-gap: 12px;
+     there: 10px wide in Live Preview, 15px in Source mode (5px padding). The
+     dots are drawn in the middle of the handle, so they clear the arrow even
+     when the handle's edge slightly overlaps it. */
+  --relist-handle-gap: 9px;
   --relist-icon-size: 14px;
+  /* Moves the dots down, to line up with the middle of the text. */
+  --relist-handle-offset-y: 2px;
 }
 
 body .markdown-source-view.mod-cm6:not(.is-live-preview) {
-  --relist-handle-gap: 17px;
+  --relist-handle-gap: 14px;
 }
 
 body.is-mobile {
@@ -31,7 +35,7 @@ body.is-mobile {
   position: absolute;
   right: var(--relist-handle-gap);
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(calc(-50% + var(--relist-handle-offset-y)));
   width: var(--relist-handle-width);
   height: 1.6em;
   display: flex;

@@ -53,8 +53,9 @@ The handle's size and position are CSS variables, so a [CSS snippet](https://hel
 ```css
 body {
   --relist-handle-width: 16px;  /* also the area that takes the pointer */
-  --relist-handle-gap: 12px;    /* space between the handle and the checkbox, where the fold arrow sits */
+  --relist-handle-gap: 9px;     /* space between the handle and the checkbox, where the fold arrow sits */
   --relist-icon-size: 14px;
+  --relist-handle-offset-y: 2px; /* moves the dots down */
 }
 body.is-mobile {
   --relist-handle-width: 24px;
