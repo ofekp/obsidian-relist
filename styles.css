@@ -1,8 +1,14 @@
 /* ReList. Tune the handle's place and size with these variables. */
 body {
   --relist-handle-width: 16px;  /* also the area that takes the pointer */
-  --relist-handle-gap: 2px;     /* space between the handle and the checkbox */
+  /* Space between the handle and the list marker. Obsidian's fold arrow sits
+     there: 10px wide in Live Preview, 15px in Source mode (5px padding). */
+  --relist-handle-gap: 12px;
   --relist-icon-size: 14px;
+}
+
+body .markdown-source-view.mod-cm6:not(.is-live-preview) {
+  --relist-handle-gap: 17px;
 }
 
 body.is-mobile {
