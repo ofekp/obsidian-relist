@@ -1,0 +1,28 @@
+{
+  "name": "relist",
+  "version": "1.0.0",
+  "description": "Grab the six dots to drag task list items, on desktop and mobile",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=cjs --platform=browser --target=es2018 --external:obsidian --external:@codemirror/state --external:@codemirror/view --outfile=main.js",
+    "test": "jest --verbose",
+    "version": "node version-bump.mjs && git add manifest.json versions.json"
+  },
+  "author": "ofekp",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.25.6",
+    "jest": "^30.3.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.js"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ofekp/obsidian-relist.git"
+  }
+}

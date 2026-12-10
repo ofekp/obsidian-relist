@@ -1,0 +1,84 @@
+/* ReList. Tune the handle's place and size with these variables. */
+body {
+  --relist-handle-width: 16px;  /* also the area that takes the pointer */
+  --relist-handle-gap: 2px;     /* space between the handle and the checkbox */
+  --relist-icon-size: 14px;
+}
+
+body.is-mobile {
+  --relist-handle-width: 24px;  /* a bigger target for a finger */
+  --relist-icon-size: 16px;
+}
+
+/* A zero-width point at the list marker; the handle hangs to its left, so the
+   text does not move. text-indent: 0 undoes the list line's hanging indent. */
+.relist-anchor {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  text-indent: 0;
+  vertical-align: baseline;
+}
+
+.relist-handle {
+  position: absolute;
+  right: var(--relist-handle-gap);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--relist-handle-width);
+  height: 1.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 120ms ease-in-out;
+  /* Touch: no scrolling, text selection or long-press menu from the handle. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.relist-handle svg {
+  width: var(--relist-icon-size);
+  height: var(--relist-icon-size);
+}
+
+/* Desktop: the handle shows while the pointer is on its line. */
+.cm-line:hover .relist-handle,
+.relist-handle:hover {
+  opacity: 1;
+}
+
+.relist-handle:hover {
+  color: var(--text-muted);
+}
+
+/* Mobile: always shown, since there is no hover. */
+body.is-mobile .relist-handle {
+  opacity: 0.7;
+}
+
+/* While dragging */
+.relist-source {
+  opacity: 0.4;
+}
+
+.relist-indicator {
+  position: fixed;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--interactive-accent);
+  pointer-events: none;
+  z-index: var(--layer-popover);
+}
+
+body.relist-dragging,
+body.relist-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
