@@ -12,6 +12,10 @@ const DONATE_URL = 'https://www.paypal.com/donate/?hosted_button_id=NFFEPLZ8PU7R
 const DEFAULT_SETTINGS = {
   // false: only tasks ([ ], [x], [/]) get the six dots.
   everyListItem: false,
+  // true: a faint copy of the dragged item follows the pointer.
+  dragGhost: false,
+  // true: dragging right or left indents or outdents the item one level.
+  dragToIndent: true,
 };
 
 class ReListPlugin extends Plugin {
@@ -20,7 +24,7 @@ class ReListPlugin extends Plugin {
 
     // Obsidian keeps this array; changing its contents and calling
     // updateOptions() reconfigures every open editor.
-    this.editorExtension = [reListExtension(this.settings.everyListItem)];
+    this.editorExtension = [reListExtension(this.settings)];
     this.registerEditorExtension(this.editorExtension);
 
     this.addSettingTab(new ReListSettingTab(this.app, this));
@@ -30,11 +34,11 @@ class ReListPlugin extends Plugin {
     cancelActiveDrag();
   }
 
-  async setEveryListItem(value) {
-    this.settings.everyListItem = value;
+  async setSetting(key, value) {
+    this.settings[key] = value;
     await this.saveData(this.settings);
     this.editorExtension.length = 0;
-    this.editorExtension.push(reListExtension(value));
+    this.editorExtension.push(reListExtension(Object.assign({}, this.settings)));
     this.app.workspace.updateOptions();
   }
 }
@@ -55,7 +59,23 @@ class ReListSettingTab extends PluginSettingTab {
         + 'When off, only open, done and in-progress tasks get them: [ ], [x] and [/].')
       .addToggle((toggle) => toggle
         .setValue(this.plugin.settings.everyListItem)
-        .onChange((value) => this.plugin.setEveryListItem(value)));
+        .onChange((value) => this.plugin.setSetting('everyListItem', value)));
+
+    new Setting(containerEl)
+      .setName('Drag sideways to indent')
+      .setDesc('While dragging, move right to indent the item one level or left to outdent it. '
+        + 'The drop line moves to show the new indentation before you let go. '
+        + 'An item can only be indented under a list item above it.')
+      .addToggle((toggle) => toggle
+        .setValue(this.plugin.settings.dragToIndent)
+        .onChange((value) => this.plugin.setSetting('dragToIndent', value)));
+
+    new Setting(containerEl)
+      .setName('Show the item while dragging')
+      .setDesc('A faint copy of the item you drag follows the pointer or your finger.')
+      .addToggle((toggle) => toggle
+        .setValue(this.plugin.settings.dragGhost)
+        .onChange((value) => this.plugin.setSetting('dragGhost', value)));
 
     new Setting(containerEl)
       .setName('Support ReList')

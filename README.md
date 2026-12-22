@@ -11,13 +11,18 @@
 
 One plugin, the same on every device. Works with tasks such as `- [ ]`, `* [x]` and `1. [/]`, and with any list item if you turn that on.
 
-![Dragging tasks in a list by their six dots](docs/demo.gif)
+![Dragging tasks in a list by their six dots, and sideways to indent them](docs/demo-1.2.gif)
 
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal)](https://www.paypal.com/donate/?hosted_button_id=NFFEPLZ8PU7RA)
 [![GitHub stars](https://img.shields.io/github/stars/ofekp/obsidian-relist?style=social)](https://github.com/ofekp/obsidian-relist/stargazers)
 
 > :coffee: ReList is free and maintained in my spare time. If it saves you some fiddling with your lists, you can [buy me a coffee](https://www.paypal.com/donate/?hosted_button_id=NFFEPLZ8PU7RA). Any amount is appreciated.
 > Not in a position to donate? A :star: helps other people find the project, and that helps a lot too!
+
+## What's new in 1.2
+
+- **Drag sideways to indent.** While dragging, move right to indent the item one level or left to outdent it. The drop line shifts to show the new indentation before you let go. On by default.
+- **Show the item while dragging.** A faint copy of the item follows the pointer or your finger. Off by default; turn it on in Settings → ReList.
 
 ## How to use
 
@@ -27,7 +32,9 @@ One plugin, the same on every device. Works with tasks such as `- [ ]`, `* [x]` 
 A line shows where the item will land. Let go to drop it there.
 
 - The item moves with its sub-items.
-- Every line keeps its indentation.
+- Every line keeps its indentation, unless you drag sideways.
+- Drag right as you go to indent the item one level, or left to outdent it. The drop line moves right or left to show the new indentation before you let go. Drag sideways without moving up or down to indent the item where it is.
+- An item can be indented only under a list item above it. Where there is none, such as at the top of a list, dragging right does nothing.
 - Dragging near the top or bottom of the note scrolls it.
 - Escape cancels a drag (desktop).
 - One undo puts the item back.
@@ -41,6 +48,14 @@ ReList works in Live Preview and Source mode. It doesn't work in Reading view.
 Tasks that are open, done or in progress: `[ ]`, `[x]` or `[/]`, after a bullet (`-`, `*`, `+`) or a number (`1.`, `1)`), at any indentation. For example `- [ ]`, `* [x]` or `1. [/]`.
 
 To drag other list items too, turn on **Every list item** in Settings → ReList. Then every bulleted and numbered list item gets the six dots, with or without a checkbox, whatever is in the box.
+
+### Settings
+
+| Setting | Default | What it does |
+|---|---|---|
+| Every list item | Off | Six dots on every list item, not only tasks. |
+| Drag sideways to indent | On | Dragging right or left indents or outdents the item one level. |
+| Show the item while dragging | Off | A faint copy of the item follows the pointer or your finger. |
 
 ## Install
 

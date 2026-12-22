@@ -90,6 +90,33 @@ body.is-mobile .relist-handle {
   background: var(--interactive-accent);
   pointer-events: none;
   z-index: var(--layer-popover);
+  transition: left 80ms ease-out, width 80ms ease-out;
+}
+
+/* A dot at the drop line's start marks where the item's marker will be, so a
+   shift right (indent) or left (outdent) is easy to see. */
+.relist-indicator::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+}
+
+/* The faint copy of the dragged item that follows the pointer (a setting). */
+.relist-ghost {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  opacity: 0.3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: var(--layer-popover);
 }
 
 /* Covers the window while dragging: the grabbing cursor everywhere, and no

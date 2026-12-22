@@ -67,23 +67,32 @@ function isNoopDrop(start, end, target) {
 
 /**
  * The changes that move lines start..end (0-based, inclusive) to before line
- * `target` (0..lineCount; lineCount means after the last line). The lines move
- * as they are, indentation included. Returns null when nothing would change.
+ * `target` (0..lineCount; lineCount means after the last line). Without
+ * `transform` the lines move as they are, indentation included; with it, they
+ * are put down as transform(text) instead (see shiftIndent). A drop where the
+ * lines already are (see isNoopDrop) then changes them in place. Returns null
+ * when nothing would change.
  *
  * `doc` is { lineCount, length, lineFrom(i), lineTo(i), slice(from, to) }.
  * The changes are in the original document's positions, as CodeMirror takes
- * them: one deletion and one insertion.
+ * them: one deletion and one insertion, or one replacement in place.
  */
-function computeMove(doc, start, end, target) {
-  if (isNoopDrop(start, end, target)) return null;
+function computeMove(doc, start, end, target, transform) {
   const n = doc.lineCount;
-  const text = doc.slice(doc.lineFrom(start), doc.lineTo(end));
+  const from = doc.lineFrom(start);
+  const to = doc.lineTo(end);
+  const original = doc.slice(from, to);
+  const text = transform ? transform(original) : original;
+
+  if (isNoopDrop(start, end, target)) {
+    return text === original ? null : [{ from, to, insert: text }];
+  }
 
   // Take the lines out with the line break after them; if they are the last
   // lines, with the line break before them instead.
   const del = end < n - 1
-    ? { from: doc.lineFrom(start), to: doc.lineFrom(end + 1) }
-    : { from: doc.lineTo(start - 1), to: doc.lineTo(end) };
+    ? { from, to: doc.lineFrom(end + 1) }
+    : { from: doc.lineTo(start - 1), to };
 
   const ins = target < n
     ? { from: doc.lineFrom(target), insert: text + '\n' }
@@ -92,4 +101,81 @@ function computeMove(doc, start, end, target) {
   return [del, ins];
 }
 
-module.exports = { TASK_RE, LIST_RE, handleOffset, indentWidth, findItemEnd, isNoopDrop, computeMove };
+/** Whether a line is a list item: a bullet or number, not a horizontal rule. */
+function isListItem(text) {
+  return LIST_RE.test(text) && !RULE_RE.test(text);
+}
+
+/**
+ * The indentation width of the list item that lines start..end would follow
+ * if dropped before line `target`: the nearest list item above the drop,
+ * leaving out the moved lines themselves, blank lines, and indented text that
+ * belongs to an item (wrapped text, for example). -1 when there is none: the
+ * top of the note, or text that is not in a list.
+ */
+function precedingItemIndent(getLine, start, end, target, tabSize) {
+  for (let i = target - 1; i >= 0; i--) {
+    if (i >= start && i <= end) continue;
+    const text = getLine(i);
+    if (text.trim() === '') continue;
+    const width = indentWidth(text, tabSize);
+    if (isListItem(text)) return width;
+    if (width === 0) return -1;
+  }
+  return -1;
+}
+
+/**
+ * Whether the item at lines start..end can be indented one level when it is
+ * dropped before line `target`: only when a list item above the drop can be
+ * its parent, that is, one indented at least as deep as the item is now.
+ * Dropped where it is (target start), that is the item above it.
+ */
+function canIndent(getLine, start, end, target, tabSize) {
+  const above = precedingItemIndent(getLine, start, end, target, tabSize);
+  return above >= 0 && indentWidth(getLine(start), tabSize) <= above;
+}
+
+/** Whether the item that starts with line `text` can be outdented: it is indented. */
+function canOutdent(text, tabSize) {
+  return indentWidth(text, tabSize) > 0;
+}
+
+/** `line` without its first `cols` columns of indentation. */
+function dropColumns(line, cols, tabSize) {
+  let width = 0;
+  let i = 0;
+  while (i < line.length && width < cols) {
+    const ch = line[i];
+    if (ch === ' ') width += 1;
+    else if (ch === '\t') width += tabSize - (width % tabSize);
+    else break;
+    i++;
+  }
+  // A tab that goes past `cols` leaves the rest of its width as spaces.
+  return ' '.repeat(Math.max(0, width - cols)) + line.slice(i);
+}
+
+/**
+ * Lines `text` (an item with its sub-items) indented one level (delta 1) or
+ * outdented one level (delta -1). `unit` is one level of indentation, such as
+ * "\t" or "    ". Outdenting takes the same width off every line, at most
+ * what the first line has, so sub-items stay under the item. Blank lines are
+ * left as they are.
+ */
+function shiftIndent(text, delta, unit, tabSize) {
+  const lines = text.split('\n');
+  if (delta > 0) {
+    return lines.map((l) => (l.trim() === '' ? l : unit + l)).join('\n');
+  }
+  if (delta < 0) {
+    const cols = Math.min(indentWidth(unit, tabSize), indentWidth(lines[0], tabSize));
+    return lines.map((l) => (l.trim() === '' ? l : dropColumns(l, cols, tabSize))).join('\n');
+  }
+  return text;
+}
+
+module.exports = {
+  TASK_RE, LIST_RE, handleOffset, indentWidth, findItemEnd, isNoopDrop, computeMove,
+  isListItem, precedingItemIndent, canIndent, canOutdent, shiftIndent,
+};

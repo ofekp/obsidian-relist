@@ -1,3 +1,6 @@
 node_modules/
 # Build output: src/main.js is the source.
 /main.js
+
+# Local test vault folder for npm run dev
+/.dev-plugin-dir
